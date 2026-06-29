@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CodeVault — sua biblioteca pessoal e segura de snippets.">
+  <title>CodeVault | Biblioteca de Snippets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Autenticação -->
+  <main id="authView" class="auth-view">
+    <section class="auth-panel glass-panel">
+      <div class="brand brand-auth">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <div><strong>CodeVault</strong><small>SECURE CODE STORAGE</small></div>
+      </div>
+      <div class="auth-copy">
+        <span class="eyebrow"><i></i> SISTEMA ONLINE</span>
+        <h1>Seu código.<br><span>Sob controle.</span></h1>
+        <p>Organize soluções, ideias e conhecimento em um cofre digital feito para quem constrói.</p>
+      </div>
+      <form id="authForm" class="auth-form" novalidate>
+        <label for="email">E-mail</label>
+        <div class="input-shell"><span>@</span><input id="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required></div>
+        <label for="password">Senha</label>
+        <div class="input-shell"><span>◇</span><input id="password" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres" minlength="6" required></div>
+        <button type="submit" class="btn btn-primary btn-full">Entrar no cofre <span>→</span></button>
+        <button type="button" id="signUpBtn" class="btn btn-ghost btn-full">Criar conta</button>
+      </form>
+      <p class="security-note">◉ Conexão protegida pelo Supabase Auth + RLS</p>
+    </section>
+  </main>
+
+  <!-- Aplicação -->
+  <div id="appView" class="app-view hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <div><strong>CodeVault</strong><small>PERSONAL LIBRARY</small></div>
+      </div>
+      <nav id="sectorNav" class="nav-list" aria-label="Filtros">
+        <button class="nav-item active" data-filter="all"><span>▦</span> Dashboard</button>
+        <p class="nav-label">SETORES</p>
+        <button class="nav-item" data-filter="HTML"><span class="dot html"></span> HTML</button>
+        <button class="nav-item" data-filter="CSS"><span class="dot css"></span> CSS</button>
+        <button class="nav-item" data-filter="JavaScript"><span class="dot js"></span> JavaScript</button>
+        <button class="nav-item" data-filter="SQL"><span class="dot sql"></span> SQL</button>
+        <button class="nav-item" data-filter="Banco de Dados"><span class="dot db"></span> Banco de Dados</button>
+        <button class="nav-item" data-filter="Backend"><span class="dot back"></span> Backend</button>
+        <p class="nav-label">COLEÇÕES</p>
+        <button class="nav-item" data-filter="favorites"><span>☆</span> Favoritos</button>
+      </nav>
+      <div class="sidebar-user">
+        <div class="avatar">CV</div><div><strong id="userEmail">Usuário</strong><small>Conta protegida</small></div>
+      </div>
+    </aside>
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+    <section class="workspace">
+      <header class="topbar">
+        <button id="menuBtn" class="icon-btn menu-btn" aria-label="Abrir menu">☰</button>
+        <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Pesquisar no cofre..." aria-label="Pesquisar snippets"><kbd>⌘ K</kbd></div>
+        <div class="header-actions">
+          <button id="newSnippetBtn" class="btn btn-primary">＋ Novo Snippet</button>
+          <button id="logoutBtn" class="btn btn-ghost">Sair</button>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="welcome-row">
+          <div><span class="eyebrow"><i></i> VAULT SINCRONIZADO</span><h1>Central de <span>Conhecimento</span></h1><p>Seu arsenal pessoal de código, organizado e sempre à mão.</p></div>
+          <div class="stat-card"><span>TOTAL NO COFRE</span><strong id="snippetCount">0</strong><small>snippets armazenados</small></div>
+        </section>
+
+        <section id="sectorCards" class="sector-cards" aria-label="Resumo por setor"></section>
+
+        <section class="content-section">
+          <div class="section-heading"><div><span class="section-kicker">BIBLIOTECA</span><h2 id="listTitle">Todos os snippets</h2></div><span id="resultCount" class="result-count">0 resultados</span></div>
+          <div id="loadingState" class="state-card"><span class="loader"></span><p>Descriptografando seu cofre...</p></div>
+          <div id="emptyState" class="state-card hidden"><span class="empty-icon">&lt; / &gt;</span><h3>Nenhum snippet encontrado</h3><p>Crie seu primeiro registro ou ajuste os filtros.</p><button class="btn btn-primary" data-action="new">＋ Criar snippet</button></div>
+          <div id="snippetsGrid" class="snippets-grid"></div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <!-- Modal para criar e editar -->
+  <div id="snippetModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-action="close-modal"></div>
+    <section class="modal-panel">
+      <header class="modal-header"><div><span class="section-kicker">VAULT EDITOR</span><h2 id="modalTitle">Novo snippet</h2></div><button class="icon-btn" data-action="close-modal" aria-label="Fechar">×</button></header>
+      <form id="snippetForm" class="snippet-form" novalidate>
+        <input id="snippetId" type="hidden">
+        <div class="form-grid">
+          <label class="field field-wide">Título *<input id="titulo" type="text" maxlength="120" placeholder="Ex.: Validação de formulário" required></label>
+          <label class="field">Setor *<select id="setor" required><option value="">Selecione</option><option>HTML</option><option>CSS</option><option>JavaScript</option><option>SQL</option><option>Banco de Dados</option><option>Backend</option></select></label>
+          <label class="field">Categoria *<input id="categoria" type="text" maxlength="80" placeholder="Ex.: Formulários" required></label>
+          <label class="field">Linguagem *<input id="linguagem" type="text" maxlength="60" placeholder="Ex.: JavaScript" required></label>
+          <label class="field">Nível *<select id="nivel" required><option>Básico</option><option>Médio</option><option>Avançado</option></select></label>
+          <label class="field field-wide">Descrição<textarea id="descricao" rows="3" maxlength="600" placeholder="Explique o que este código faz..."></textarea></label>
+          <label class="field field-wide">Tags <input id="tags" type="text" placeholder="dom, validação, formulário (separadas por vírgula)"></label>
+          <label class="field field-wide">Código *<textarea id="codigo" class="code-input" rows="12" spellcheck="false" placeholder="// Cole seu código aqui" required></textarea></label>
+        </div>
+        <footer class="modal-actions"><button type="button" class="btn btn-ghost" data-action="close-modal">Cancelar</button><button id="saveBtn" type="submit" class="btn btn-primary">Salvar no cofre</button></footer>
+      </form>
+    </section>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
