@@ -15,7 +15,7 @@ const elements = {
   authView: $("#authView"), appView: $("#appView"), authForm: $("#authForm"),
   signUpBtn: $("#signUpBtn"), email: $("#email"), password: $("#password"),
   logoutBtn: $("#logoutBtn"), userEmail: $("#userEmail"), search: $("#searchInput"),
-  sectorNav: $("#sectorNav"), sectorLinks: $("#sectorLinks"), sectorCards: $("#sectorCards"), newSectorBtn: $("#newSectorBtn"), grid: $("#snippetsGrid"),
+  sectorNav: $("#sectorNav"), sectorLinks: $("#sectorLinks"), sectorCards: $("#sectorCards"), sectorOptions: $("#sectorOptions"), newSectorBtn: $("#newSectorBtn"), grid: $("#snippetsGrid"),
   count: $("#snippetCount"), resultCount: $("#resultCount"), listTitle: $("#listTitle"),
   loading: $("#loadingState"), empty: $("#emptyState"), modal: $("#snippetModal"),
   form: $("#snippetForm"), modalTitle: $("#modalTitle"), saveBtn: $("#saveBtn"),
@@ -156,6 +156,12 @@ function renderSectorCards() {
   elements.sectorLinks.innerHTML = "";
   const savedSectors = snippets.map((item) => item.setor).filter(Boolean);
   const sectorNames = [...new Set([...defaultSectors, ...customSectors, ...savedSectors])].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  elements.sectorOptions.innerHTML = "";
+  sectorNames.forEach((name) => {
+    const option = document.createElement("option");
+    option.value = name;
+    elements.sectorOptions.append(option);
+  });
   sectorNames.forEach((name, index) => {
     const color = palette[index % palette.length];
     const button = document.createElement("button");
