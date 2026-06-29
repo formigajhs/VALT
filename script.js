@@ -15,20 +15,18 @@ const elements = {
   authView: $("#authView"), appView: $("#appView"), authForm: $("#authForm"),
   signUpBtn: $("#signUpBtn"), email: $("#email"), password: $("#password"),
   logoutBtn: $("#logoutBtn"), userEmail: $("#userEmail"), search: $("#searchInput"),
-  sectorNav: $("#sectorNav"), sectorCards: $("#sectorCards"), grid: $("#snippetsGrid"),
+  sectorNav: $("#sectorNav"), sectorLinks: $("#sectorLinks"), sectorCards: $("#sectorCards"), grid: $("#snippetsGrid"),
   count: $("#snippetCount"), resultCount: $("#resultCount"), listTitle: $("#listTitle"),
   loading: $("#loadingState"), empty: $("#emptyState"), modal: $("#snippetModal"),
   form: $("#snippetForm"), modalTitle: $("#modalTitle"), saveBtn: $("#saveBtn"),
   sidebar: $("#sidebar"), sidebarBackdrop: $("#sidebarBackdrop"), toasts: $("#toastContainer")
 };
 
-const fields = ["snippetId", "titulo", "setor", "categoria", "linguagem", "nivel", "descricao", "tags", "codigo"]
+const fields = ["snippetId", "titulo", "setor", "categoria", "linguagem", "tipo", "nivel", "descricao", "tags", "codigo"]
   .reduce((map, id) => ({ ...map, [id]: document.getElementById(id) }), {});
 
-const sectors = [
-  ["HTML", "#ff6c62"], ["CSS", "#667dff"], ["JavaScript", "#ffd451"],
-  ["SQL", "#27f5a5"], ["Banco de Dados", "#bd6cff"], ["Backend", "#ff6686"]
-];
+const defaultSectors = ["Frontend", "Backend", "Banco de Dados", "DevOps", "Segurança", "Ferramentas"];
+const palette = ["#32c5ff", "#ff6686", "#bd6cff", "#27f5a5", "#ffd451", "#667dff", "#ff8d62", "#63e6e2"];
 let currentUser = null;
 let snippets = [];
 let activeFilter = "all";
@@ -117,7 +115,7 @@ function getVisibleSnippets() {
   const query = searchTerm.toLocaleLowerCase("pt-BR");
   return snippets.filter((item) => {
     const matchesFilter = activeFilter === "all" || (activeFilter === "favorites" ? item.favorito : item.setor === activeFilter);
-    const haystack = [item.titulo, item.descricao, item.categoria, item.codigo, ...(item.tags || [])].join(" ").toLocaleLowerCase("pt-BR");
+    const haystack = [item.titulo, item.descricao, item.categoria, item.codigo, item.setor, item.linguagem, item.tipo, ...(item.tags || [])].join(" ").toLocaleLowerCase("pt-BR");
     return matchesFilter && (!query || haystack.includes(query));
   });
 }
@@ -130,7 +128,11 @@ function renderAll() {
 
 function renderSectorCards() {
   elements.sectorCards.innerHTML = "";
-  sectors.forEach(([name, color]) => {
+  elements.sectorLinks.innerHTML = "";
+  const savedSectors = snippets.map((item) => item.setor).filter(Boolean);
+  const sectorNames = [...new Set([...defaultSectors, ...savedSectors])].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  sectorNames.forEach((name, index) => {
+    const color = palette[index % palette.length];
     const button = document.createElement("button");
     button.className = "sector-card";
     button.dataset.filter = name;
@@ -140,6 +142,14 @@ function renderSectorCards() {
     button.querySelector("strong").textContent = name;
     button.querySelector("small").textContent = `${amount} ${amount === 1 ? "snippet" : "snippets"}`;
     elements.sectorCards.append(button);
+
+    const navButton = document.createElement("button");
+    navButton.className = "nav-item";
+    navButton.dataset.filter = name;
+    navButton.innerHTML = `<span class="dot"></span><b></b>`;
+    navButton.querySelector(".dot").style.background = color;
+    navButton.querySelector("b").textContent = name;
+    elements.sectorLinks.append(navButton);
   });
 }
 
@@ -156,11 +166,12 @@ function createSnippetCard(snippet) {
   const card = document.createElement("article");
   card.className = "snippet-card";
   card.dataset.id = snippet.id;
-  const color = sectors.find(([name]) => name === snippet.setor)?.[1] || "#32c5ff";
+  const allSectors = [...new Set([...defaultSectors, ...snippets.map((item) => item.setor).filter(Boolean)])].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  const color = palette[Math.max(0, allSectors.indexOf(snippet.setor)) % palette.length];
   card.style.setProperty("--card-color", color);
   card.innerHTML = `
     <div class="card-top"><div><span class="sector-badge"></span><h3></h3><span class="category"></span></div><button class="favorite-btn" data-action="favorite" aria-label="Favoritar">☆</button></div>
-    <p class="description"></p><div class="meta-row"><span class="pill language"></span><span class="pill level"></span></div>
+    <p class="description"></p><div class="meta-row"><span class="pill language"></span><span class="pill content-type"></span><span class="pill level"></span></div>
     <div class="code-block"><header>CODE PREVIEW</header><pre><code></code></pre></div><div class="tags-row"></div>
     <div class="card-actions"><button class="action-btn" data-action="copy">▣ Copiar</button><button class="action-btn" data-action="edit">✎ Editar</button><button class="action-btn danger" data-action="delete">⌫ Excluir</button></div>`;
   card.querySelector(".sector-badge").textContent = snippet.setor.toUpperCase();
@@ -168,6 +179,7 @@ function createSnippetCard(snippet) {
   card.querySelector(".category").textContent = snippet.categoria;
   card.querySelector(".description").textContent = snippet.descricao || "Sem descrição.";
   card.querySelector(".language").textContent = snippet.linguagem;
+  card.querySelector(".content-type").textContent = snippet.tipo || "Código";
   card.querySelector(".level").textContent = snippet.nivel;
   card.querySelector("code").textContent = snippet.codigo;
   const favorite = card.querySelector(".favorite-btn");
@@ -192,6 +204,7 @@ function openModal(snippet = null) {
   elements.modalTitle.textContent = snippet ? "Editar snippet" : "Novo snippet";
   if (snippet) {
     ["titulo", "setor", "categoria", "linguagem", "nivel", "descricao", "codigo"].forEach((key) => fields[key].value = snippet[key] || "");
+    fields.tipo.value = snippet.tipo || "Código";
     fields.tags.value = (snippet.tags || []).join(", ");
   }
   elements.modal.classList.remove("hidden");
@@ -206,12 +219,12 @@ function closeModal() {
 
 async function saveSnippet(event) {
   event.preventDefault();
-  const required = ["titulo", "setor", "categoria", "linguagem", "nivel", "codigo"];
+  const required = ["titulo", "setor", "categoria", "linguagem", "tipo", "nivel", "codigo"];
   const missing = required.find((key) => !fields[key].value.trim());
   if (missing) return fields[missing].focus(), showToast("Preencha todos os campos obrigatórios.", "error");
   const payload = {
     titulo: fields.titulo.value.trim(), setor: fields.setor.value, categoria: fields.categoria.value.trim(),
-    linguagem: fields.linguagem.value.trim(), nivel: fields.nivel.value, descricao: fields.descricao.value.trim(),
+    linguagem: fields.linguagem.value.trim(), tipo: fields.tipo.value, nivel: fields.nivel.value, descricao: fields.descricao.value.trim(),
     codigo: fields.codigo.value, tags: [...new Set(fields.tags.value.split(",").map((tag) => tag.trim()).filter(Boolean))]
   };
   setBusy(elements.saveBtn, true, "Salvando...");

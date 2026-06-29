@@ -48,13 +48,8 @@
       </div>
       <nav id="sectorNav" class="nav-list" aria-label="Filtros">
         <button class="nav-item active" data-filter="all"><span>▦</span> Dashboard</button>
-        <p class="nav-label">SETORES</p>
-        <button class="nav-item" data-filter="HTML"><span class="dot html"></span> HTML</button>
-        <button class="nav-item" data-filter="CSS"><span class="dot css"></span> CSS</button>
-        <button class="nav-item" data-filter="JavaScript"><span class="dot js"></span> JavaScript</button>
-        <button class="nav-item" data-filter="SQL"><span class="dot sql"></span> SQL</button>
-        <button class="nav-item" data-filter="Banco de Dados"><span class="dot db"></span> Banco de Dados</button>
-        <button class="nav-item" data-filter="Backend"><span class="dot back"></span> Backend</button>
+        <p class="nav-label">SETORES DA BIBLIOTECA</p>
+        <div id="sectorLinks"></div>
         <p class="nav-label">COLEÇÕES</p>
         <button class="nav-item" data-filter="favorites"><span>☆</span> Favoritos</button>
       </nav>
@@ -101,9 +96,12 @@
         <input id="snippetId" type="hidden">
         <div class="form-grid">
           <label class="field field-wide">Título *<input id="titulo" type="text" maxlength="120" placeholder="Ex.: Validação de formulário" required></label>
-          <label class="field">Setor *<select id="setor" required><option value="">Selecione</option><option>HTML</option><option>CSS</option><option>JavaScript</option><option>SQL</option><option>Banco de Dados</option><option>Backend</option></select></label>
+          <label class="field">Setor *<input id="setor" type="text" list="sectorOptions" maxlength="60" placeholder="Ex.: Frontend" required></label>
+          <datalist id="sectorOptions"><option>Frontend</option><option>Backend</option><option>Banco de Dados</option><option>DevOps</option><option>Segurança</option><option>Ferramentas</option><option>Mobile</option><option>Inteligência Artificial</option></datalist>
           <label class="field">Categoria *<input id="categoria" type="text" maxlength="80" placeholder="Ex.: Formulários" required></label>
-          <label class="field">Linguagem *<input id="linguagem" type="text" maxlength="60" placeholder="Ex.: JavaScript" required></label>
+          <label class="field">Tecnologia *<input id="linguagem" type="text" list="technologyOptions" maxlength="60" placeholder="Ex.: JavaScript" required></label>
+          <datalist id="technologyOptions"><option>HTML</option><option>CSS</option><option>JavaScript</option><option>TypeScript</option><option>React</option><option>Node.js</option><option>Python</option><option>Java</option><option>C#</option><option>PHP</option><option>SQL</option><option>Git</option><option>Docker</option></datalist>
+          <label class="field">Tipo de conteúdo *<select id="tipo" required><option>Código</option><option>Explicação</option><option>Comando</option><option>Exemplo</option><option>Anotação</option><option>Referência</option></select></label>
           <label class="field">Nível *<select id="nivel" required><option>Básico</option><option>Médio</option><option>Avançado</option></select></label>
           <label class="field field-wide">Descrição<textarea id="descricao" rows="3" maxlength="600" placeholder="Explique o que este código faz..."></textarea></label>
           <label class="field field-wide">Tags <input id="tags" type="text" placeholder="dom, validação, formulário (separadas por vírgula)"></label>
