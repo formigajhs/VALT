@@ -15,7 +15,7 @@ const elements = {
   authView: $("#authView"), appView: $("#appView"), authForm: $("#authForm"),
   signUpBtn: $("#signUpBtn"), email: $("#email"), password: $("#password"),
   logoutBtn: $("#logoutBtn"), userEmail: $("#userEmail"), search: $("#searchInput"),
-  sectorNav: $("#sectorNav"), sectorLinks: $("#sectorLinks"), sectorCards: $("#sectorCards"), grid: $("#snippetsGrid"),
+  sectorNav: $("#sectorNav"), sectorLinks: $("#sectorLinks"), sectorCards: $("#sectorCards"), newSectorBtn: $("#newSectorBtn"), grid: $("#snippetsGrid"),
   count: $("#snippetCount"), resultCount: $("#resultCount"), listTitle: $("#listTitle"),
   loading: $("#loadingState"), empty: $("#emptyState"), modal: $("#snippetModal"),
   form: $("#snippetForm"), modalTitle: $("#modalTitle"), saveBtn: $("#saveBtn"),
@@ -29,6 +29,7 @@ const defaultSectors = ["Frontend", "Backend", "Banco de Dados", "DevOps", "Segu
 const palette = ["#32c5ff", "#ff6686", "#bd6cff", "#27f5a5", "#ffd451", "#667dff", "#ff8d62", "#63e6e2"];
 let currentUser = null;
 let snippets = [];
+let customSectors = [];
 let activeFilter = "all";
 let searchTerm = "";
 
@@ -94,7 +95,8 @@ async function handleSession(session) {
   elements.appView.classList.toggle("hidden", !currentUser);
   if (currentUser) {
     elements.userEmail.textContent = currentUser.email;
-    await loadSnippets();
+    await Promise.all([loadSnippets(), loadCustomSectors()]);
+    renderAll();
   } else {
     snippets = [];
     renderAll();
@@ -108,7 +110,30 @@ async function loadSnippets() {
   elements.loading.classList.add("hidden");
   if (error) return showToast(`Não foi possível carregar: ${error.message}`, "error");
   snippets = data || [];
+}
+
+async function loadCustomSectors() {
+  const { data, error } = await db.from("setores").select("nome").order("nome");
+  if (error) return showToast(`Não foi possível carregar os temas: ${error.message}`, "error");
+  customSectors = (data || []).map((item) => item.nome);
+}
+
+async function createSector() {
+  const typedName = prompt("Digite o nome do novo tema:\nExemplo: Python, React, Mobile ou Inteligência Artificial");
+  const name = typedName?.trim();
+  if (!name) return;
+  const allNames = [...defaultSectors, ...customSectors];
+  if (allNames.some((item) => item.toLocaleLowerCase("pt-BR") === name.toLocaleLowerCase("pt-BR"))) {
+    return showToast("Esse tema já existe.", "error");
+  }
+  elements.newSectorBtn.disabled = true;
+  const { error } = await db.from("setores").insert({ user_id: currentUser.id, nome: name });
+  elements.newSectorBtn.disabled = false;
+  if (error) return showToast(`Erro ao criar tema: ${error.message}`, "error");
+  customSectors.push(name);
   renderAll();
+  setFilter(name);
+  showToast(`Tema “${name}” criado.`);
 }
 
 function getVisibleSnippets() {
@@ -130,7 +155,7 @@ function renderSectorCards() {
   elements.sectorCards.innerHTML = "";
   elements.sectorLinks.innerHTML = "";
   const savedSectors = snippets.map((item) => item.setor).filter(Boolean);
-  const sectorNames = [...new Set([...defaultSectors, ...savedSectors])].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  const sectorNames = [...new Set([...defaultSectors, ...customSectors, ...savedSectors])].sort((a, b) => a.localeCompare(b, "pt-BR"));
   sectorNames.forEach((name, index) => {
     const color = palette[index % palette.length];
     const button = document.createElement("button");
@@ -166,7 +191,7 @@ function createSnippetCard(snippet) {
   const card = document.createElement("article");
   card.className = "snippet-card";
   card.dataset.id = snippet.id;
-  const allSectors = [...new Set([...defaultSectors, ...snippets.map((item) => item.setor).filter(Boolean)])].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  const allSectors = [...new Set([...defaultSectors, ...customSectors, ...snippets.map((item) => item.setor).filter(Boolean)])].sort((a, b) => a.localeCompare(b, "pt-BR"));
   const color = palette[Math.max(0, allSectors.indexOf(snippet.setor)) % palette.length];
   card.style.setProperty("--card-color", color);
   card.innerHTML = `
@@ -265,6 +290,7 @@ function closeSidebar() { elements.sidebar.classList.remove("open"); elements.si
 elements.authForm.addEventListener("submit", signIn);
 elements.signUpBtn.addEventListener("click", signUp);
 elements.logoutBtn.addEventListener("click", signOut);
+elements.newSectorBtn.addEventListener("click", createSector);
 $("#newSnippetBtn").addEventListener("click", () => openModal());
 $("#menuBtn").addEventListener("click", () => { elements.sidebar.classList.add("open"); elements.sidebarBackdrop.classList.add("show"); });
 elements.sidebarBackdrop.addEventListener("click", closeSidebar);
