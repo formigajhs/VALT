@@ -102,11 +102,23 @@
           <label class="field">Categoria *<input id="categoria" type="text" maxlength="80" placeholder="Ex.: Formulários" required></label>
           <label class="field">Tecnologia *<input id="linguagem" type="text" list="technologyOptions" maxlength="60" placeholder="Ex.: JavaScript" required></label>
           <datalist id="technologyOptions"><option>HTML</option><option>CSS</option><option>JavaScript</option><option>TypeScript</option><option>React</option><option>Node.js</option><option>Python</option><option>Java</option><option>C#</option><option>PHP</option><option>SQL</option><option>Git</option><option>Docker</option></datalist>
-          <label class="field">Tipo de conteúdo *<select id="tipo" required><option>Código</option><option>Explicação</option><option>Comando</option><option>Exemplo</option><option>Anotação</option><option>Referência</option></select></label>
+          <label class="field">Tipo de conteúdo *<input id="tipo" type="text" list="contentTypeOptions" maxlength="60" placeholder="Ex.: Tutorial" required></label>
+          <datalist id="contentTypeOptions"><option>Código</option><option>Explicação</option><option>Comando</option><option>Exemplo</option><option>Anotação</option><option>Referência</option><option>Tutorial</option><option>Dica</option></datalist>
           <label class="field">Nível *<select id="nivel" required><option>Básico</option><option>Médio</option><option>Avançado</option></select></label>
-          <label class="field field-wide">Descrição<textarea id="descricao" rows="3" maxlength="600" placeholder="Explique o que este código faz..."></textarea></label>
+          <label class="field field-wide">Explicação
+            <span class="format-toolbar"><button type="button" data-format="bold" data-target="descricao"><b>B</b> Negrito</button><button type="button" data-format="highlight" data-target="descricao">▰ Grifar</button><small>Selecione o texto e clique para formatar</small></span>
+            <textarea id="descricao" rows="5" maxlength="2000" placeholder="Explique como funciona, quando usar e detalhes importantes..."></textarea>
+          </label>
+          <label class="field field-wide">Onde colocar
+            <span class="format-toolbar"><button type="button" data-format="bold" data-target="onde_colocar"><b>B</b> Negrito</button><button type="button" data-format="highlight" data-target="onde_colocar">▰ Grifar</button></span>
+            <textarea id="onde_colocar" rows="3" maxlength="1000" placeholder="Ex.: Dentro do <body>, no lugar onde deseja exibir a busca."></textarea>
+          </label>
+          <label class="field field-wide">O que combina com ele
+            <span class="format-toolbar"><button type="button" data-format="bold" data-target="combina_com"><b>B</b> Negrito</button><button type="button" data-format="highlight" data-target="combina_com">▰ Grifar</button></span>
+            <textarea id="combina_com" rows="3" maxlength="1000" placeholder="Ex.: O snippet “Busca simples em lista”."></textarea>
+          </label>
           <label class="field field-wide">Tags <input id="tags" type="text" placeholder="dom, validação, formulário (separadas por vírgula)"></label>
-          <label class="field field-wide">Código *<textarea id="codigo" class="code-input" rows="12" spellcheck="false" placeholder="// Cole seu código aqui" required></textarea></label>
+          <label class="field field-wide">Código (opcional)<textarea id="codigo" class="code-input" rows="12" spellcheck="false" placeholder="// Cole seu código aqui, se houver"></textarea></label>
         </div>
         <footer class="modal-actions"><button type="button" class="btn btn-ghost" data-action="close-modal">Cancelar</button><button id="saveBtn" type="submit" class="btn btn-primary">Salvar no cofre</button></footer>
       </form>

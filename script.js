@@ -22,7 +22,7 @@ const elements = {
   sidebar: $("#sidebar"), sidebarBackdrop: $("#sidebarBackdrop"), toasts: $("#toastContainer")
 };
 
-const fields = ["snippetId", "titulo", "setor", "categoria", "linguagem", "tipo", "nivel", "descricao", "tags", "codigo"]
+const fields = ["snippetId", "titulo", "setor", "categoria", "linguagem", "tipo", "nivel", "descricao", "onde_colocar", "combina_com", "tags", "codigo"]
   .reduce((map, id) => ({ ...map, [id]: document.getElementById(id) }), {});
 
 const defaultSectors = ["Frontend", "Backend", "Banco de Dados", "DevOps", "Segurança", "Ferramentas"];
@@ -140,7 +140,7 @@ function getVisibleSnippets() {
   const query = searchTerm.toLocaleLowerCase("pt-BR");
   return snippets.filter((item) => {
     const matchesFilter = activeFilter === "all" || (activeFilter === "favorites" ? item.favorito : item.setor === activeFilter);
-    const haystack = [item.titulo, item.descricao, item.categoria, item.codigo, item.setor, item.linguagem, item.tipo, ...(item.tags || [])].join(" ").toLocaleLowerCase("pt-BR");
+    const haystack = [item.titulo, item.descricao, item.onde_colocar, item.combina_com, item.categoria, item.codigo, item.setor, item.linguagem, item.tipo, ...(item.tags || [])].join(" ").toLocaleLowerCase("pt-BR");
     return matchesFilter && (!query || haystack.includes(query));
   });
 }
@@ -202,17 +202,21 @@ function createSnippetCard(snippet) {
   card.style.setProperty("--card-color", color);
   card.innerHTML = `
     <div class="card-top"><div><span class="sector-badge"></span><h3></h3><span class="category"></span></div><button class="favorite-btn" data-action="favorite" aria-label="Favoritar">☆</button></div>
-    <p class="description"></p><div class="meta-row"><span class="pill language"></span><span class="pill content-type"></span><span class="pill level"></span></div>
+    <div class="description formatted-text"></div><div class="study-details"></div><div class="meta-row"><span class="pill language"></span><span class="pill content-type"></span><span class="pill level"></span></div>
     <div class="code-block"><header>CODE PREVIEW</header><pre><code></code></pre></div><div class="tags-row"></div>
     <div class="card-actions"><button class="action-btn" data-action="copy">▣ Copiar</button><button class="action-btn" data-action="edit">✎ Editar</button><button class="action-btn danger" data-action="delete">⌫ Excluir</button></div>`;
   card.querySelector(".sector-badge").textContent = snippet.setor.toUpperCase();
   card.querySelector("h3").textContent = snippet.titulo;
   card.querySelector(".category").textContent = snippet.categoria;
-  card.querySelector(".description").textContent = snippet.descricao || "Sem descrição.";
+  appendFormattedText(card.querySelector(".description"), snippet.descricao || "Sem explicação.");
+  const details = card.querySelector(".study-details");
+  if (snippet.onde_colocar) details.append(createStudyTopic("Onde colocar", snippet.onde_colocar));
+  if (snippet.combina_com) details.append(createStudyTopic("O que combina com ele", snippet.combina_com));
   card.querySelector(".language").textContent = snippet.linguagem;
   card.querySelector(".content-type").textContent = snippet.tipo || "Código";
   card.querySelector(".level").textContent = snippet.nivel;
   card.querySelector("code").textContent = snippet.codigo;
+  card.querySelector(".code-block").classList.toggle("hidden", !snippet.codigo?.trim());
   const favorite = card.querySelector(".favorite-btn");
   favorite.textContent = snippet.favorito ? "★" : "☆";
   favorite.classList.toggle("active", snippet.favorito);
@@ -220,6 +224,47 @@ function createSnippetCard(snippet) {
     const el = document.createElement("span"); el.className = "tag"; el.textContent = `#${tag}`; card.querySelector(".tags-row").append(el);
   });
   return card;
+}
+
+function createStudyTopic(label, text) {
+  const topic = document.createElement("div");
+  topic.className = "study-topic";
+  const title = document.createElement("strong");
+  title.textContent = `${label}:`;
+  const content = document.createElement("div");
+  content.className = "formatted-text";
+  appendFormattedText(content, text);
+  topic.append(title, content);
+  return topic;
+}
+
+function appendFormattedText(container, text) {
+  const parts = String(text).split(/(\*\*.*?\*\*|==.*?==|\n)/g);
+  parts.forEach((part) => {
+    if (part === "\n") return container.append(document.createElement("br"));
+    if (part.startsWith("**") && part.endsWith("**")) {
+      const strong = document.createElement("strong");
+      strong.textContent = part.slice(2, -2);
+      return container.append(strong);
+    }
+    if (part.startsWith("==") && part.endsWith("==")) {
+      const mark = document.createElement("mark");
+      mark.textContent = part.slice(2, -2);
+      return container.append(mark);
+    }
+    container.append(document.createTextNode(part));
+  });
+}
+
+function applyTextFormat(targetId, format) {
+  const textarea = fields[targetId];
+  if (!textarea) return;
+  const start = textarea.selectionStart;
+  const end = textarea.selectionEnd;
+  const selected = textarea.value.slice(start, end) || "texto importante";
+  const marker = format === "bold" ? "**" : "==";
+  textarea.setRangeText(`${marker}${selected}${marker}`, start, end, "select");
+  textarea.focus();
 }
 
 function setFilter(filter) {
@@ -234,7 +279,7 @@ function openModal(snippet = null) {
   fields.snippetId.value = snippet?.id || "";
   elements.modalTitle.textContent = snippet ? "Editar snippet" : "Novo snippet";
   if (snippet) {
-    ["titulo", "setor", "categoria", "linguagem", "nivel", "descricao", "codigo"].forEach((key) => fields[key].value = snippet[key] || "");
+    ["titulo", "setor", "categoria", "linguagem", "nivel", "descricao", "onde_colocar", "combina_com", "codigo"].forEach((key) => fields[key].value = snippet[key] || "");
     fields.tipo.value = snippet.tipo || "Código";
     fields.tags.value = (snippet.tags || []).join(", ");
   }
@@ -250,12 +295,13 @@ function closeModal() {
 
 async function saveSnippet(event) {
   event.preventDefault();
-  const required = ["titulo", "setor", "categoria", "linguagem", "tipo", "nivel", "codigo"];
+  const required = ["titulo", "setor", "categoria", "linguagem", "tipo", "nivel"];
   const missing = required.find((key) => !fields[key].value.trim());
   if (missing) return fields[missing].focus(), showToast("Preencha todos os campos obrigatórios.", "error");
   const payload = {
     titulo: fields.titulo.value.trim(), setor: fields.setor.value, categoria: fields.categoria.value.trim(),
-    linguagem: fields.linguagem.value.trim(), tipo: fields.tipo.value, nivel: fields.nivel.value, descricao: fields.descricao.value.trim(),
+    linguagem: fields.linguagem.value.trim(), tipo: fields.tipo.value.trim(), nivel: fields.nivel.value, descricao: fields.descricao.value.trim(),
+    onde_colocar: fields.onde_colocar.value.trim(), combina_com: fields.combina_com.value.trim(),
     codigo: fields.codigo.value, tags: [...new Set(fields.tags.value.split(",").map((tag) => tag.trim()).filter(Boolean))]
   };
   setBusy(elements.saveBtn, true, "Salvando...");
@@ -308,6 +354,8 @@ document.addEventListener("click", (event) => {
   const action = event.target.closest("[data-action]")?.dataset.action;
   if (action === "close-modal") closeModal();
   if (action === "new") openModal();
+  const formatButton = event.target.closest("[data-format]");
+  if (formatButton) applyTextFormat(formatButton.dataset.target, formatButton.dataset.format);
   const card = event.target.closest(".snippet-card");
   if (!card) return;
   if (action === "favorite") toggleFavorite(card.dataset.id);
