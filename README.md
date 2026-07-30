@@ -1,30 +1,31 @@
-# VALT — CodeVault
+# VALT — Centro de Estudos
 
-O VALT é uma biblioteca pessoal para guardar trechos de código, comandos, explicações e anotações de estudo.
+O VALT é um espaço pessoal para organizar tudo o que estou aprendendo. Nele posso guardar códigos, anotações, exercícios, tutoriais, referências e ideias de projetos.
 
-Criei o projeto porque, enquanto estudo programação, encontro códigos e soluções que posso precisar novamente. Em vez de deixar tudo espalhado em arquivos ou anotações, quis montar um lugar onde eu pudesse salvar o conteúdo e encontrá-lo depois com mais facilidade.
+Criei o projeto porque meus materiais de estudo ficavam espalhados em arquivos e anotações. A primeira versão era apenas um lugar para salvar snippets de código. Depois, transformei a ideia em uma biblioteca mais completa, com acompanhamento de progresso e revisões.
 
 **Acesso ao projeto:** https://valt-pearl.vercel.app
 
 ## O que eu fiz no projeto
 
-Desenvolvi a interface e toda a lógica do frontend usando HTML, CSS e JavaScript. Usei o Supabase para fazer o cadastro e login dos usuários e para armazenar os conteúdos.
+Desenvolvi a interface e a lógica do frontend com HTML, CSS e JavaScript. Usei o Supabase para autenticação, armazenamento dos materiais e separação dos dados de cada usuário.
 
 No sistema é possível:
 
 - criar uma conta e entrar com e-mail e senha;
-- cadastrar, editar e excluir conteúdos;
-- guardar códigos, comandos, explicações e anotações;
-- informar tecnologia, categoria, nível e tags;
-- criar temas personalizados para organizar a biblioteca;
-- pesquisar pelo conteúdo salvo;
-- filtrar os registros por tema;
-- marcar itens como favoritos;
-- copiar um trecho de código;
-- adicionar explicações sobre onde usar um código e com quais recursos ele combina;
-- separar os dados de cada usuário por meio das regras de acesso do banco.
-
-Também fiz a adaptação para telas menores, com menu lateral para celular.
+- recuperar a senha por e-mail;
+- cadastrar códigos, anotações, exercícios, referências e tutoriais;
+- organizar os materiais por tema, categoria, tecnologia e tags;
+- registrar objetivo, explicação, exemplos, fontes e anotações;
+- informar nível, prioridade e tempo estimado de estudo;
+- acompanhar o progresso de cada conteúdo;
+- marcar um material como não iniciado, estudando, revisando ou dominado;
+- programar a próxima revisão;
+- iniciar uma sessão rápida de revisão;
+- pesquisar e ordenar os materiais;
+- filtrar por tema, favoritos, revisões e conteúdos dominados;
+- arquivar um material sem apagá-lo;
+- usar o sistema em computador ou celular.
 
 ## Tecnologias utilizadas
 
@@ -35,41 +36,29 @@ Também fiz a adaptação para telas menores, com menu lateral para celular.
 - PostgreSQL
 - Vercel
 
-O frontend foi feito sem framework. Neste projeto eu quis praticar JavaScript puro, manipulação do DOM e comunicação com um banco de dados.
+O frontend foi feito sem framework. A ideia foi praticar JavaScript puro, manipulação do DOM, formulários, filtros e comunicação com banco de dados.
 
-## Como os dados são organizados
+## Como os dados são protegidos
 
-Cada conteúdo salvo pode ter:
+Cada material possui o identificador do usuário que o criou. As políticas de acesso do Supabase permitem que uma pessoa consulte e altere apenas os próprios registros.
 
-- título;
-- tema;
-- categoria;
-- tecnologia;
-- tipo de conteúdo;
-- nível;
-- explicação;
-- código;
-- tags;
-- indicação de onde utilizar;
-- conteúdos relacionados.
-
-Os temas personalizados e os itens da biblioteca ficam associados ao usuário conectado. Usei políticas de segurança do Supabase para impedir que uma pessoa acesse os registros de outra.
+A chave utilizada no navegador é a chave pública do Supabase. Chaves administrativas não ficam no projeto.
 
 ## O que aprendi
 
-Este projeto me ajudou a praticar operações de cadastro, leitura, edição e exclusão de dados. Também aprendi mais sobre autenticação, filtros, pesquisa, criação de elementos pela interface e políticas de acesso no Supabase.
+Este projeto me ajudou a praticar autenticação, operações de cadastro, leitura, edição e exclusão, filtros, pesquisa e políticas de acesso no banco.
 
-Uma dificuldade foi transformar a primeira ideia, que era apenas guardar snippets, em uma biblioteca mais flexível. Durante o desenvolvimento, alterei os campos e a organização para permitir também anotações, tutoriais e outros materiais de estudo.
+Também aprendi que um projeto pode mudar bastante durante o desenvolvimento. O VALT começou como um cofre de snippets e foi crescendo até virar um centro de estudos. Essa evolução exigiu mudanças na interface, no banco e na forma de organizar as informações.
 
 ## Próximos passos
 
-- permitir editar ou excluir os temas personalizados;
-- criar recuperação de senha;
-- separar o arquivo JavaScript em módulos menores;
-- melhorar a validação dos formulários;
-- adicionar testes;
-- incluir imagens da interface neste README.
+- criar metas semanais de estudo;
+- adicionar anexos e imagens aos materiais;
+- criar flashcards;
+- melhorar a sessão de revisão;
+- adicionar testes automatizados;
+- continuar separando o JavaScript em módulos menores.
 
 ## Observação
 
-O projeto foi criado para estudo e uso pessoal. Ele ainda está em desenvolvimento e algumas partes podem ser melhoradas conforme eu aprender novas formas de organizar o código.
+O projeto foi criado para estudo e uso pessoal. Ele continua em desenvolvimento conforme aprendo novas tecnologias e encontro formas melhores de organizar meu conhecimento.
