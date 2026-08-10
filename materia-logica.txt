@@ -1,6 +1,3 @@
-Exit code: 0
-Wall time: 0.2 seconds
-Output:
 PARTE 1: TEORIA DOS CONJUNTOS
 1. O que é um conjunto?
 
