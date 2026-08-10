@@ -1,0 +1,856 @@
+Exit code: 0
+Wall time: 0.2 seconds
+Output:
+PARTE 1: TEORIA DOS CONJUNTOS
+1. O que é um conjunto?
+
+Um conjunto é simplesmente um grupo de coisas.
+
+Exemplo:
+
+A = {1, 2, 3, 4}
+
+Isso quer dizer:
+
+Existe um conjunto chamado A que contém 1, 2, 3 e 4.
+
+Outro:
+
+B = {3, 4, 5, 6}
+
+Então temos:
+
+A = {1, 2, 3, 4}
+
+B = {3, 4, 5, 6}
+
+É só isso que é um conjunto.
+
+O PDF começa justamente definindo conjuntos e a ideia de um elemento pertencer ou não a eles.
+
+2. O que significa ∈?
+
+∈ = PERTENCE
+
+Exemplo:
+
+Temos:
+
+A = {1, 2, 3, 4}
+
+Então:
+
+3 ∈ A
+
+Leia literalmente:
+
+3 pertence ao conjunto A.
+
+Isso é verdadeiro porque o número 3 está dentro do conjunto.
+
+3. O que significa ∉?
+
+É o contrário:
+
+∉ = NÃO PERTENCE
+
+Temos:
+
+A = {1, 2, 3, 4}
+
+Então:
+
+8 ∉ A
+
+Leia:
+
+8 não pertence ao conjunto A.
+
+Correto, porque não existe 8 dentro de A.
+
+Portanto:
+
+∈ = pertence
+
+∉ = não pertence
+
+Esses dois símbolos aparecem dessa maneira no material.
+
+4. O que significa ∪?
+
+∪ = UNIÃO
+
+União significa:
+
+Juntar os elementos dos conjuntos.
+
+Exemplo:
+
+A = {1, 2, 3}
+
+B = {3, 4, 5}
+
+Então:
+
+A ∪ B = {1, 2, 3, 4, 5}
+
+Pegamos tudo que estava em A e tudo que estava em B.
+
+O 3 não precisa aparecer duas vezes.
+
+Uma forma de lembrar:
+
+UNIÃO = JUNTA
+
+5. O que significa ∩?
+
+∩ = INTERSECÇÃO
+
+Intersecção significa:
+
+O que existe nos DOIS conjuntos ao mesmo tempo.
+
+Exemplo:
+
+A = {1, 2, 3}
+
+B = {3, 4, 5}
+
+Qual número está nos dois?
+
+3
+
+Portanto:
+
+A ∩ B = {3}
+
+Uma forma de lembrar:
+
+INTERSECÇÃO = O QUE ELES TÊM EM COMUM
+
+O PDF apresenta união e intersecção exatamente dessa forma na página 3.
+
+6. O que significa ∅?
+
+∅ = CONJUNTO VAZIO
+
+Significa:
+
+Não tem nada.
+
+Exemplo:
+
+A = {1, 2}
+
+B = {7, 8}
+
+Eles não têm nenhum número em comum.
+
+Então:
+
+A ∩ B = ∅
+
+Isso quer dizer:
+
+A intersecção entre A e B está vazia.
+
+Quando dois conjuntos não possuem elementos em comum, o material os chama de conjuntos disjuntos.
+
+RESUMO DOS CONJUNTOS
+Símbolo	Leia como
+∈	pertence
+∉	não pertence
+∪	união / juntar
+∩	intersecção / em comum
+∅	vazio
+
+Não precisa decorar tudo hoje.
+
+PARTE 2: LÓGICA
+
+Aqui começa a parte que parece complicada no PDF, mas a ideia é bem menor do que os símbolos fazem parecer.
+
+7. O que é uma proposição?
+
+Uma proposição é uma afirmação que pode ser considerada:
+
+V = Verdadeira
+
+ou
+
+F = Falsa
+
+O próprio material define proposição dessa maneira.
+
+Exemplo:
+
+O Brasil fica na América do Sul.
+
+Isso é uma proposição.
+
+Resultado:
+
+V
+
+Agora:
+
+2 é maior que 100.
+
+Também é uma proposição.
+
+Resultado:
+
+F
+
+Portanto, proposição não significa "frase verdadeira".
+
+Significa:
+
+Uma afirmação que conseguimos classificar como verdadeira ou falsa.
+
+8. Por que aparecem letras p, q, r?
+
+Porque ninguém quer ficar repetindo frases enormes.
+
+Imagine:
+
+"O candidato possui experiência com Python."
+
+Podemos chamar essa frase simplesmente de:
+
+p
+
+Então:
+
+p = candidato possui experiência com Python
+
+Outra:
+
+q = candidato possui experiência com Java
+
+Outra:
+
+r = candidato é pouco experiente
+
+Essas são exatamente as três proposições usadas pelo exercício do PDF.
+
+Então:
+
+p, q e r são apenas nomes dados às frases.
+
+Não são números.
+
+Não precisa calcular p.
+
+PARTE 3: OS TRÊS SÍMBOLOS IMPORTANTES
+
+Agora chegamos na parte principal.
+
+Temos:
+
+∧
+
+∨
+
+¬
+
+Não trate isso como matemática por enquanto.
+
+Faça uma tradução.
+
+∧ significa E
+∨ significa OU
+¬ significa NÃO
+
+Só isso.
+
+9. O símbolo ∧
+
+∧ = E
+
+Então:
+
+p ∧ q
+
+leia:
+
+p E q
+
+Não é multiplicação.
+
+Não é conta.
+
+É simplesmente a palavra E escrita com um símbolo.
+
+Exemplo:
+
+p = Tenho PS5.
+
+q = Tenho PC.
+
+Então:
+
+p ∧ q
+
+significa:
+
+Tenho PS5 E tenho PC.
+
+10. Como funciona o E?
+
+Aqui existe uma regra:
+
+Para uma frase com E ser verdadeira, AS DUAS partes precisam ser verdadeiras.
+
+Exemplo:
+
+Tenho PS5 E tenho PC.
+
+Se realmente tenho os dois:
+
+VERDADEIRO
+
+Agora imagine:
+
+Tenho PS5 = verdadeiro.
+
+Tenho PC = falso.
+
+A frase:
+
+Tenho PS5 E tenho PC.
+
+fica falsa.
+
+Porque uma das partes não é verdadeira.
+
+11. Agora entra V ∧ V = V
+
+Essa expressão parece matemática, mas traduza:
+
+V ∧ V = V
+
+Troque ∧ pela palavra E:
+
+V E V = V
+
+Agora escrevendo completamente:
+
+VERDADEIRO E VERDADEIRO = VERDADEIRO
+
+Pronto.
+
+É isso que essa expressão quer dizer.
+
+12. Tabela do E
+Primeira	Segunda	Resultado
+V	V	V
+V	F	F
+F	V	F
+F	F	F
+
+Por quê?
+
+Porque E exige que os dois sejam verdadeiros.
+
+Então:
+
+V ∧ V = V
+
+V ∧ F = F
+
+F ∧ V = F
+
+F ∧ F = F
+
+Essa é a conjunção apresentada no PDF.
+
+FRASE PARA MEMORIZAR:
+
+∧ = E = OS DOIS PRECISAM SER VERDADEIROS
+
+13. O símbolo ∨
+
+Agora outro:
+
+∨ = OU
+
+Então:
+
+p ∨ q
+
+significa:
+
+p OU q
+
+Exemplo:
+
+p = Tenho PS5.
+
+q = Tenho PC.
+
+Então:
+
+p ∨ q
+
+significa:
+
+Tenho PS5 OU tenho PC.
+
+14. Como funciona o OU?
+
+Para o OU ser verdadeiro, basta que pelo menos uma das partes seja verdadeira.
+
+Então:
+
+V ∨ V = V
+
+porque temos verdadeiro.
+
+V ∨ F = V
+
+porque ainda temos um verdadeiro.
+
+F ∨ V = V
+
+porque ainda temos um verdadeiro.
+
+Somente:
+
+F ∨ F = F
+
+Porque não existe nenhum verdadeiro.
+
+A tabela apresentada no material segue exatamente essa regra.
+
+FRASE PARA MEMORIZAR:
+
+∨ = OU = BASTA UM SER VERDADEIRO
+
+15. CUIDADO COM UMA COISA NO "OU"
+
+Na lógica mostrada pelo material, se os dois forem verdadeiros:
+
+V ∨ V
+
+o resultado continua:
+
+V
+
+Então o OU aqui aceita:
+
+um verdadeiro ou os dois verdadeiros.
+
+16. O símbolo ¬
+
+Agora o mais fácil:
+
+¬ = NÃO
+
+Ele simplesmente inverte o valor.
+
+Se:
+
+p = V
+
+Então:
+
+¬p = F
+
+Se:
+
+p = F
+
+Então:
+
+¬p = V
+
+A tabela de negação aparece no material na página 4.
+
+17. Exemplo de negação
+
+p significa:
+
+Está chovendo.
+
+Se está realmente chovendo:
+
+p = V
+
+Agora:
+
+¬p
+
+significa:
+
+NÃO está chovendo.
+
+Se está chovendo, "não está chovendo" é falso.
+
+Então:
+
+p = V
+
+¬p = F
+
+FRASE PARA MEMORIZAR:
+
+¬ = NÃO = INVERTE
+
+RESUMO MAIS IMPORTANTE DE TODO O MATERIAL
+
+Guarde isto:
+
+Símbolo	Português	Regra
+∧	E	os dois precisam ser V
+∨	OU	basta pelo menos um V
+¬	NÃO	inverte V ↔ F
+
+Se esquecer todo o resto, volte nessa tabela.
+
+PARTE 4: TABELA-VERDADE
+18. O que é uma tabela-verdade?
+
+É uma tabela usada para testar todas as possibilidades de uma expressão lógica.
+
+Imagine duas proposições:
+
+p
+
+q
+
+Cada uma pode ser:
+
+V ou F
+
+Então existem estas possibilidades:
+
+p	q
+V	V
+V	F
+F	V
+F	F
+
+Acabou.
+
+Estamos testando todas as combinações.
+
+19. Quantas linhas uma tabela terá?
+
+O material fornece:
+
+2ⁿ
+
+onde n representa a quantidade de proposições simples.
+
+Se temos:
+
+p e q
+
+são 2 proposições.
+
+Então:
+
+2² = 4 linhas
+
+Se temos:
+
+p, q e r
+
+são 3.
+
+Então:
+
+2³ = 8 linhas
+
+Por isso o exercício do PDF tem oito possibilidades.
+
+PARTE 5: O EXERCÍCIO DA FACULDADE
+
+O exercício diz:
+
+p: candidato tem experiência com Python.
+
+q: candidato tem experiência com Java.
+
+r: candidato é pouco experiente.
+
+E apresenta:
+
+S = (p ∨ q) ∧ (q ∧ ¬r)
+
+Não tente entender tudo olhando para isso.
+
+Primeiro traduza os símbolos.
+
+Sabemos:
+
+∨ = OU
+
+∧ = E
+
+¬ = NÃO
+
+Portanto:
+
+(p ∨ q) ∧ (q ∧ ¬r)
+
+vira:
+
+(p OU q) E (q E NÃO r)
+
+Agora substituímos as letras.
+
+PRIMEIRO PEDAÇO
+
+p ∨ q
+
+significa:
+
+Experiência com Python OU experiência com Java.
+
+SEGUNDO PEDAÇO
+
+q ∧ ¬r
+
+significa:
+
+Experiência com Java E NÃO é pouco experiente.
+
+EXPRESSÃO COMPLETA
+
+(p ∨ q) ∧ (q ∧ ¬r)
+
+significa:
+
+Tem experiência com Python ou Java E tem experiência com Java e não é pouco experiente.
+
+É essa expressão que o PDF manda transformar em tabela-verdade.
+
+PARTE 6: COMO RESOLVER
+
+O segredo é:
+
+NUNCA tente resolver tudo de uma vez.
+
+Separe.
+
+Temos:
+
+S = (p ∨ q) ∧ (q ∧ ¬r)
+
+Vamos fazer:
+
+¬r
+p ∨ q
+q ∧ ¬r
+resultado final
+
+Essa também é a lógica usada pela solução apresentada no PDF.
+
+20. Primeiro: ¬r
+
+Lembre:
+
+¬ = NÃO
+
+Então inverte.
+
+r	¬r
+V	F
+F	V
+
+Se r for verdadeiro:
+
+¬r é falso.
+
+Se r for falso:
+
+¬r é verdadeiro.
+
+21. Depois: p ∨ q
+
+Lembre:
+
+∨ = OU
+
+Basta um verdadeiro.
+
+p	q	p ∨ q
+V	V	V
+V	F	V
+F	V	V
+F	F	F
+22. Depois: q ∧ ¬r
+
+Lembre:
+
+∧ = E
+
+Os dois precisam ser verdadeiros.
+
+Exemplo:
+
+q = V
+
+¬r = V
+
+Temos:
+
+V ∧ V
+
+Traduza:
+
+V E V
+
+Resultado:
+
+V
+
+Agora:
+
+q = V
+
+¬r = F
+
+Temos:
+
+V ∧ F
+
+Traduza:
+
+V E F
+
+Não temos os dois verdadeiros.
+
+Resultado:
+
+F
+
+23. A TABELA COMPLETA
+
+Agora juntamos tudo:
+
+p	q	r	¬r	p ∨ q	q ∧ ¬r	S
+V	V	V	F	V	F	F
+V	V	F	V	V	V	V
+V	F	V	F	V	F	F
+V	F	F	V	V	F	F
+F	V	V	F	V	F	F
+F	V	F	V	V	V	V
+F	F	V	F	F	F	F
+F	F	F	V	F	F	F
+
+O material chega a essa solução e identifica a alternativa E como correta.
+
+PARTE 7: COMO LER SEM PIRAR COM OS SÍMBOLOS
+
+Quando encontrar:
+
+V ∧ F
+
+NÃO pense:
+
+"Que símbolo matemático é esse?"
+
+Troque imediatamente:
+
+V E F
+
+Tem os dois verdadeiros?
+
+Não.
+
+Resultado = F
+
+Quando encontrar:
+
+V ∨ F
+
+Troque:
+
+V OU F
+
+Tem pelo menos um verdadeiro?
+
+Sim.
+
+Resultado = V
+
+Quando encontrar:
+
+¬V
+
+Troque:
+
+NÃO verdadeiro
+
+Então:
+
+Resultado = F
+
+COLA PARA GUARDAR NO VAULT
+LÓGICA MATEMÁTICA - COLA
+
+V = VERDADEIRO
+F = FALSO
+
+∧ = E
+Os DOIS precisam ser verdadeiros.
+
+V ∧ V = V
+V ∧ F = F
+F ∧ V = F
+F ∧ F = F
+
+
+∨ = OU
+Basta UM ser verdadeiro.
+
+V ∨ V = V
+V ∨ F = V
+F ∨ V = V
+F ∨ F = F
+
+
+¬ = NÃO
+INVERTE.
+
+¬V = F
+¬F = V
+
+
+CONJUNTOS:
+
+∈ = pertence
+∉ = não pertence
+∪ = união / juntar
+∩ = intersecção / o que existe em comum
+∅ = conjunto vazio
+
+
+PARA RESOLVER EXPRESSÃO GRANDE:
+
+NÃO faça tudo de uma vez.
+
+Exemplo:
+(p ∨ q) ∧ (q ∧ ¬r)
+
+1. Faça ¬r
+2. Faça p ∨ q
+3. Faça q ∧ ¬r
+4. Faça o ∧ final
+
+
+REGRA DE OURO:
+
+∧ → leia "E"
+∨ → leia "OU"
+¬ → leia "NÃO"
+
+Não tente calcular o símbolo.
+Primeiro traduza para português.
+
+E tem uma distinção que vale ouro para não misturar as duas partes da matéria: ∩ e ∪ são usados no trecho de conjuntos; ∧, ∨ e ¬ aparecem no trecho de lógica/tabela-verdade do seu material.
+
+Essa última “cola” é a parte que eu colocaria no topo do Vault. Depois dela, deixaria a explicação completa abaixo para consultar quando esquecer o porquê de alguma regra.
