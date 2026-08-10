@@ -1,285 +1,86 @@
+Exit code: 0
+Wall time: 0.2 seconds
+Output:
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="VALT — centro pessoal para organizar estudos, códigos, anotações e revisões.">
-  <meta name="theme-color" content="#0a1020">
-  <title>VALT | Centro de Estudos</title>
+  <meta name="description" content="VAULT — leia suas matérias, pratique com exercícios e revise.">
+  <meta name="theme-color" content="#15221c">
+  <title>VAULT | Centro de Estudos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
+  <header class="app-header">
+    <a class="logo" href="#top"><span>V</span><b>VAULT</b></a>
+    <nav aria-label="Navegação principal">
+      <button class="nav-btn active" data-view="materia">Matéria</button>
+      <button class="nav-btn" data-view="exercicios">Exercícios</button>
+      <button class="nav-btn" data-view="revisao">Revisão</button>
+    </nav>
+    <button id="addBtn" class="add-btn">+ Adicionar matéria</button>
+  </header>
 
-  <main id="authView" class="auth-view">
-    <section class="auth-copy">
-      <a class="brand" href="#" aria-label="VALT">
-        <span class="brand-mark">V</span>
-        <span><strong>VALT</strong><small>CENTRO DE ESTUDOS</small></span>
-      </a>
-      <span class="eyebrow"><i></i> SEU CONHECIMENTO EM UM SÓ LUGAR</span>
-      <h1>Estude, registre<br>e <span>revise melhor.</span></h1>
-      <p>Organize códigos, anotações, exercícios, referências e tudo o que você aprende durante sua jornada.</p>
-      <div class="auth-features">
-        <article><strong>01</strong><span>Guarde materiais completos</span></article>
-        <article><strong>02</strong><span>Acompanhe seu progresso</span></article>
-        <article><strong>03</strong><span>Não esqueça de revisar</span></article>
-      </div>
-    </section>
-
-    <section class="auth-card">
-      <div>
-        <span class="eyebrow">ACESSO PESSOAL</span>
-        <h2>Entre no seu espaço</h2>
-        <p>Seus materiais ficam separados por usuário.</p>
-      </div>
-      <form id="authForm" novalidate>
-        <label>E-mail
-          <input id="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
-        </label>
-        <label>Senha
-          <input id="password" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres" minlength="6" required>
-        </label>
-        <button class="btn btn-primary btn-full" type="submit">Entrar <span>→</span></button>
-        <button class="btn btn-secondary btn-full" id="signUpBtn" type="button">Criar minha conta</button>
-        <button class="text-button" id="resetPasswordBtn" type="button">Esqueci minha senha</button>
-      </form>
-      <form id="recoveryForm" class="hidden" novalidate>
-        <label>Nova senha
-          <input id="newPassword" type="password" autocomplete="new-password" placeholder="Mínimo de 6 caracteres" minlength="6" required>
-        </label>
-        <label>Confirmar nova senha
-          <input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Digite novamente" minlength="6" required>
-        </label>
-        <button class="btn btn-primary btn-full" type="submit">Salvar nova senha</button>
-      </form>
-      <p class="security-note">Conta e dados protegidos pelo Supabase Auth e RLS.</p>
-    </section>
-  </main>
-
-  <div id="appView" class="app-shell hidden">
-    <aside id="sidebar" class="sidebar">
-      <div class="sidebar-top">
-        <a class="brand" href="#" aria-label="Página inicial">
-          <span class="brand-mark">V</span>
-          <span><strong>VALT</strong><small>CENTRO DE ESTUDOS</small></span>
-        </a>
-        <button class="icon-btn sidebar-close" id="sidebarCloseBtn" aria-label="Fechar menu">×</button>
-      </div>
-
-      <nav id="filterNav" class="nav-list" aria-label="Navegação principal">
-        <p class="nav-label">VISÃO GERAL</p>
-        <button class="nav-item active" data-filter="all"><span>⌂</span> Todos os materiais <b id="navAllCount">0</b></button>
-        <button class="nav-item" data-filter="reviews"><span>↻</span> Revisar agora <b id="navReviewCount">0</b></button>
-        <button class="nav-item" data-filter="favorites"><span>☆</span> Favoritos</button>
-        <button class="nav-item" data-filter="completed"><span>✓</span> Dominados</button>
-
-        <p class="nav-label">TEMAS</p>
-        <div id="sectorLinks"></div>
-        <button id="newSectorBtn" class="nav-item nav-add" type="button"><span>＋</span> Criar novo tema</button>
-
-        <p class="nav-label">ORGANIZAÇÃO</p>
-        <button class="nav-item" data-filter="archived"><span>□</span> Arquivados</button>
-      </nav>
-
-      <div class="sidebar-user">
-        <div class="avatar" id="userAvatar">V</div>
-        <div><strong id="userEmail">Usuário</strong><small>Biblioteca sincronizada</small></div>
-        <button id="logoutBtn" class="icon-btn" title="Sair" aria-label="Sair">↪</button>
-      </div>
+  <main class="app-layout" id="top">
+    <aside class="sidebar">
+      <p class="label">MATÉRIAS</p>
+      <div id="subjectList"></div>
+      <section class="how-to">
+        <b>Como estudar</b>
+        <ol><li>Leia a matéria.</li><li>Faça os exercícios.</li><li>Revise o que errou.</li></ol>
+      </section>
     </aside>
 
-    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
-
     <section class="workspace">
-      <header class="topbar">
-        <button id="menuBtn" class="icon-btn menu-btn" aria-label="Abrir menu">☰</button>
-        <div class="search-box">
-          <span>⌕</span>
-          <input id="searchInput" type="search" placeholder="Pesquisar título, tema, tecnologia ou tag..." aria-label="Pesquisar materiais">
-          <kbd>Ctrl K</kbd>
-        </div>
-        <button id="newContentBtn" class="btn btn-primary"><span>＋</span> Novo material</button>
-      </header>
+      <div id="loading" class="loading">Carregando sua matéria…</div>
 
-      <main class="dashboard">
-        <section class="hero">
-          <div>
-            <span class="eyebrow"><i></i> BIBLIOTECA SINCRONIZADA</span>
-            <h1>Olá, <span id="welcomeName">estudante</span>.</h1>
-            <p id="heroMessage">Organize o que aprendeu e escolha o próximo assunto para revisar.</p>
-          </div>
-          <button id="startReviewBtn" class="review-cta">
-            <span class="review-icon">↻</span>
-            <span><small>SESSÃO RÁPIDA</small><strong>Começar uma revisão</strong></span>
-            <b>→</b>
-          </button>
-        </section>
+      <article id="matterView" class="view hidden">
+        <header class="lesson-header">
+          <p class="label">MATÉRIA COMPLETA</p>
+          <h1 id="matterTitle"></h1>
+          <div class="purpose"><b>Para que serve</b><p id="matterPurpose"></p></div>
+        </header>
+        <div class="reading-note"><b>LEIA PRIMEIRO</b><p>A matéria completa está abaixo. Depois, faça os exercícios sem olhar.</p></div>
+        <div id="matterContent" class="lesson-content"></div>
+        <footer class="lesson-footer"><div><b>Terminou de ler?</b><p>Agora pratique o que entendeu.</p></div><button data-view="exercicios">Fazer exercícios →</button></footer>
+      </article>
 
-        <section class="stats-grid" aria-label="Resumo dos estudos">
-          <article class="stat-card"><span class="stat-icon blue">▤</span><div><small>MATERIAIS</small><strong id="totalCount">0</strong><p>itens na biblioteca</p></div></article>
-          <article class="stat-card"><span class="stat-icon purple">◔</span><div><small>EM ESTUDO</small><strong id="studyingCount">0</strong><p>assuntos em andamento</p></div></article>
-          <article class="stat-card"><span class="stat-icon amber">↻</span><div><small>PARA REVISAR</small><strong id="reviewCount">0</strong><p>revisões pendentes</p></div></article>
-          <article class="stat-card"><span class="stat-icon green">✓</span><div><small>DOMINADOS</small><strong id="masteredCount">0</strong><p>conteúdos concluídos</p></div></article>
-        </section>
+      <section id="exerciseView" class="view hidden exercise-view">
+        <header class="page-header"><div><p class="label">EXERCÍCIOS</p><h1>Pratique sem decorar.</h1></div><button class="text-btn" data-view="materia">← Voltar para a matéria</button></header>
+        <div class="progress"><span id="progressBar"></span></div>
+        <article class="exercise-card">
+          <p id="questionCount" class="label"></p>
+          <h2 id="questionText"></h2>
+          <label>Sua resposta<textarea id="answer" rows="7" placeholder="Escreva com suas palavras. Você pode errar."></textarea></label>
+          <button id="consultBtn" class="consult-btn">Consultar matéria</button>
+          <div id="consultMaterial" class="consult-material hidden"></div>
+          <footer><span>Compare sua resposta com a matéria.</span><button id="nextBtn">Próxima questão →</button></footer>
+        </article>
+      </section>
 
-        <section class="progress-panel">
-          <div>
-            <span class="section-kicker">SEU PROGRESSO</span>
-            <h2>Visão geral dos estudos</h2>
-          </div>
-          <div class="progress-summary">
-            <div class="progress-ring" id="progressRing"><strong id="averageProgress">0%</strong></div>
-            <div><strong id="progressText">Comece adicionando um material</strong><span id="progressSubtext">O progresso médio aparecerá aqui.</span></div>
-          </div>
-          <div id="topicProgress" class="topic-progress"></div>
-        </section>
+      <section id="reviewView" class="view hidden review-view">
+        <p class="label">REVISÃO</p><h1>Volte ao que ainda não consegue explicar.</h1>
+        <p>Use os exercícios quantas vezes precisar. Errar mostra exatamente o que estudar novamente.</p>
+        <div id="reviewList"></div>
+      </section>
 
-        <section class="library-section">
-          <div class="section-heading">
-            <div><span class="section-kicker">BIBLIOTECA</span><h2 id="listTitle">Todos os materiais</h2></div>
-            <div class="view-controls">
-              <span id="resultCount">0 resultados</span>
-              <select id="sortSelect" aria-label="Ordenar materiais">
-                <option value="recent">Mais recentes</option>
-                <option value="review">Próxima revisão</option>
-                <option value="progress">Menor progresso</option>
-                <option value="title">Ordem alfabética</option>
-              </select>
-              <button class="view-btn active" data-view="grid" aria-label="Visualização em grade">▦</button>
-              <button class="view-btn" data-view="list" aria-label="Visualização em lista">☷</button>
-            </div>
-          </div>
-
-          <div id="activeFilters" class="active-filters"></div>
-          <div id="loadingState" class="state-card"><span class="loader"></span><p>Carregando seus materiais...</p></div>
-          <div id="emptyState" class="state-card hidden">
-            <span class="empty-symbol">＋</span>
-            <h3>Nenhum material encontrado</h3>
-            <p>Crie seu primeiro registro ou altere os filtros da biblioteca.</p>
-            <button class="btn btn-primary" data-action="new">Criar material</button>
-          </div>
-          <div id="contentGrid" class="content-grid"></div>
-        </section>
-      </main>
+      <section id="addView" class="view hidden add-view">
+        <p class="label">NOVA MATÉRIA</p><h1>Adicione o que está estudando</h1>
+        <p>As matérias adicionadas aqui ficam salvas neste navegador.</p>
+        <form id="subjectForm">
+          <label>Tema<input id="newTitle" required placeholder="Ex.: Banco de Dados"></label>
+          <label>Para que serve?<input id="newPurpose" required placeholder="Explique em uma frase"></label>
+          <label>Matéria completa<textarea id="newContent" required rows="16" placeholder="Cole todo o conteúdo aqui…"></textarea></label>
+          <button type="submit">Salvar matéria →</button>
+        </form>
+      </section>
     </section>
-  </div>
-
-  <div id="contentModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-backdrop" data-action="close-editor"></div>
-    <section class="modal-panel editor-panel">
-      <header class="modal-header">
-        <div><span class="section-kicker">EDITOR DE CONTEÚDO</span><h2 id="modalTitle">Novo material</h2></div>
-        <button class="icon-btn" data-action="close-editor" aria-label="Fechar">×</button>
-      </header>
-      <form id="contentForm" novalidate>
-        <input id="contentId" type="hidden">
-        <div class="form-section">
-          <div class="form-section-title"><span>01</span><div><strong>Identificação</strong><small>O que é este material?</small></div></div>
-          <div class="form-grid">
-            <label class="field field-wide">Título *
-              <input id="titulo" maxlength="120" placeholder="Ex.: Como funciona o Flexbox" required>
-            </label>
-            <label class="field">Tipo de material *
-              <select id="tipo" required>
-                <option>Anotação</option><option>Código</option><option>Explicação</option><option>Exercício</option><option>Referência</option><option>Tutorial</option><option>Comando</option><option>Projeto</option>
-              </select>
-            </label>
-            <label class="field">Tema *
-              <input id="setor" list="sectorOptions" maxlength="60" placeholder="Ex.: Frontend" required>
-              <datalist id="sectorOptions"></datalist>
-            </label>
-            <label class="field">Categoria *
-              <input id="categoria" maxlength="80" placeholder="Ex.: CSS" required>
-            </label>
-            <label class="field">Tecnologia
-              <input id="linguagem" list="technologyOptions" maxlength="60" placeholder="Ex.: JavaScript">
-              <datalist id="technologyOptions"><option>HTML</option><option>CSS</option><option>JavaScript</option><option>TypeScript</option><option>React</option><option>Node.js</option><option>Python</option><option>Java</option><option>C#</option><option>PHP</option><option>SQL</option><option>Git</option><option>Docker</option><option>Supabase</option></datalist>
-            </label>
-            <label class="field field-wide">Tags
-              <input id="tags" placeholder="flexbox, layout, responsivo">
-            </label>
-          </div>
-        </div>
-
-        <div class="form-section">
-          <div class="form-section-title"><span>02</span><div><strong>Conteúdo</strong><small>Registre o máximo que for útil para você.</small></div></div>
-          <div class="form-grid">
-            <label class="field field-wide">Objetivo
-              <input id="objetivo" maxlength="300" placeholder="O que você quer aprender ou lembrar com este material?">
-            </label>
-            <label class="field field-wide">Explicação
-              <textarea id="descricao" rows="6" maxlength="5000" placeholder="Explique com suas palavras o que você entendeu..."></textarea>
-            </label>
-            <label class="field field-wide">Código, comando ou exemplo
-              <textarea id="codigo" class="code-input" rows="10" spellcheck="false" placeholder="// Cole um exemplo aqui, se houver"></textarea>
-            </label>
-            <label class="field field-wide">Onde usar
-              <textarea id="onde_colocar" rows="3" maxlength="1500" placeholder="Em qual situação este conhecimento é útil?"></textarea>
-            </label>
-            <label class="field field-wide">Conteúdos relacionados
-              <textarea id="combina_com" rows="3" maxlength="1500" placeholder="Quais assuntos combinam ou precisam ser estudados junto?"></textarea>
-            </label>
-            <label class="field field-wide">Minhas anotações
-              <textarea id="anotacoes" rows="4" maxlength="3000" placeholder="Dúvidas, erros que aconteceram, observações e lembretes..."></textarea>
-            </label>
-            <label class="field field-wide">Fonte ou link
-              <input id="fonte_url" type="url" placeholder="https://...">
-            </label>
-          </div>
-        </div>
-
-        <div class="form-section">
-          <div class="form-section-title"><span>03</span><div><strong>Acompanhamento</strong><small>Defina seu nível e a próxima revisão.</small></div></div>
-          <div class="form-grid">
-            <label class="field">Nível
-              <select id="nivel"><option>Básico</option><option>Intermediário</option><option>Avançado</option></select>
-            </label>
-            <label class="field">Status
-              <select id="status"><option>Não iniciado</option><option>Estudando</option><option>Revisando</option><option>Dominado</option></select>
-            </label>
-            <label class="field">Prioridade
-              <select id="prioridade"><option>Baixa</option><option selected>Normal</option><option>Alta</option></select>
-            </label>
-            <label class="field">Tempo estimado (minutos)
-              <input id="tempo_minutos" type="number" min="0" max="9999" placeholder="30">
-            </label>
-            <label class="field">Progresso
-              <div class="range-field"><input id="progresso" type="range" min="0" max="100" step="5" value="0"><output id="progressOutput">0%</output></div>
-            </label>
-            <label class="field">Próxima revisão
-              <input id="revisar_em" type="date">
-            </label>
-          </div>
-        </div>
-
-        <footer class="modal-actions">
-          <button type="button" class="btn btn-secondary" data-action="close-editor">Cancelar</button>
-          <button id="saveBtn" type="submit" class="btn btn-primary">Salvar material</button>
-        </footer>
-      </form>
-    </section>
-  </div>
-
-  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
-    <div class="modal-backdrop" data-action="close-detail"></div>
-    <article class="modal-panel detail-panel">
-      <header class="detail-header">
-        <div id="detailMeta"></div>
-        <button class="icon-btn" data-action="close-detail" aria-label="Fechar">×</button>
-      </header>
-      <div id="detailContent"></div>
-      <footer id="detailActions" class="detail-actions"></footer>
-    </article>
-  </div>
-
-  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8"></script>
+  </main>
   <script src="script.js"></script>
 </body>
 </html>
+
